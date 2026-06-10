@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AniGeek Universe — O universo dos animes e mangás ao seu alcance. Descubra os animes mais comentados e entre em contato com a comunidade.">
+  <title>AniGeek Universe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==============================
+       CABEÇALHO E NAVEGAÇÃO
+       Acessibilidade: role="banner", aria-label no nav,
+       aria-current na página ativa
+  ============================== -->
+  <header role="banner">
+
+    <!-- Botão hamburguer (visível apenas no mobile) -->
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Abrir menu de navegação"
+      aria-expanded="false"
+      aria-controls="menuPrincipal"
+    >
+      <span class="hamburguer"></span>
+      <span class="hamburguer"></span>
+      <span class="hamburguer"></span>
+    </button>
+
+    <nav class="menu" id="menuPrincipal" aria-label="Menu principal">
+
+      <!-- Logo / Título do site -->
+      <a href="#inicio" class="logo" aria-label="AniGeek Universe — Página inicial">AniGeek Universe</a>
+
+      <!-- Links de navegação internos (âncoras) -->
+      <ul role="list">
+        <li><a href="#inicio" aria-current="page">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#cards">Animes</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+  <!-- ==============================
+       SEÇÃO PRINCIPAL: INÍCIO (HERO)
+       Hierarquia visual: Título > Subtítulo > Botão CTA
+       (conforme slide "Mapeamento Ocular")
+  ============================== -->
+  <main id="conteudo-principal">
+
+    <section id="inicio" aria-labelledby="titulo-hero">
+      <!-- 1. Título Principal — Capta atenção imediata -->
+      <h1 id="titulo-hero">Bem-vindo ao AniGeek Universe</h1>
+
+      <!-- 2. Subtítulo — Confirma contexto visualmente -->
+      <p>O universo dos animes e mangás ao seu alcance!</p>
+
+      <!-- 3. Botão CTA — Direciona o próximo passo -->
+      <a href="#sobre" class="btn" aria-label="Saiba mais sobre o AniGeek Universe">Saiba mais</a>
+    </section>
+
+    <!-- ==============================
+         SEÇÃO: SOBRE
+         Layout em duas colunas (texto + imagem)
+         Imagem com alt descritivo (acessibilidade + SEO)
+    ============================== -->
+    <section id="sobre" aria-labelledby="titulo-sobre">
+      <div class="secao">
+        <div class="sobre-grid">
+
+          <!-- Texto da seção Sobre -->
+          <div>
+            <h2 id="titulo-sobre" class="secao-titulo">Sobre</h2>
+            <div class="divisor" role="presentation" aria-hidden="true"></div>
+
+            <p>
+              O universo dos animes e mangás é uma das formas de arte mais ricas e expressivas do mundo moderno.
+              Nascida no Japão, essa cultura conquistou fãs em todos os continentes com suas histórias profundas,
+              personagens inesquecíveis e visuais deslumbrantes.
+            </p>
+
+            <h3>Por que anime?</h3>
+            <p>
+              Diferente de outras mídias, os animes exploram temas complexos — amizade, superação, identidade —
+              de formas que tocam pessoas de todas as idades. De shonen épicos a seinen filosóficos,
+              há sempre uma obra esperando para mudar sua perspectiva.
+            </p>
+
+            <h3>A cultura geek no Brasil</h3>
+            <p>
+              O Brasil é um dos países com maior base de fãs de anime fora do Japão.
+              Eventos como a Anime Friends e a CCXP reúnem milhares de entusiastas
+              e celebram essa paixão que une gerações.
+            </p>
+          </div>
+
+          <!-- Imagem ilustrativa com alt descritivo -->
+          <figure class="sobre-imagem-container">
+            <img
+              src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=600&auto=format&fit=crop"
+              alt="Coleção de mangás e itens de cultura geek japonesa sobre uma prateleira colorida"
+              width="600"
+              height="400"
+              loading="lazy">
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         SEÇÃO: CARDS (ANIMES EM ALTA)
+         Acessibilidade: article por card, botão com aria-label,
+         imagens com alt descritivo e mesma proporção (object-fit: cover)
+    ============================== -->
+    <section id="cards" aria-labelledby="titulo-cards">
+      <div class="secao">
+        <h2 id="titulo-cards" class="secao-titulo">Animes em Alta</h2>
+        <p class="secao-subtitulo" id="subtitulo-cards">Os animes mais comentados de 2026!</p>
+
+        <!-- Grade com os 3 cards -->
+        <div class="card-grid" role="list" aria-describedby="subtitulo-cards">
+
+          <!-- Card 1: Attack on Titan -->
+          <article class="card" role="listitem">
+            <img
+              src="anime2.jfif"
+              alt="Arte do anime Attack on Titan: soldado de costas enfrenta um Titã colosso com olhos verdes brilhantes no cenário de destruição"
+              width="400"
+              height="180"
+              loading="lazy">
+            <h3>Attack on Titan</h3>
+            <p>Uma das obras mais aclamadas da história dos animes. Shingeki no Kyojin mistura ação intensa com uma narrativa política profunda sobre liberdade, guerra e humanidade.</p>
+            <a
+              href="https://myanimelist.net/anime/16498/Shingeki_no_Kyojin"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secundario"
+              aria-label="Saiba mais sobre Attack on Titan no MyAnimeList (abre em nova aba)">
+              Saiba Mais
+            </a>
+          </article>
+
+          <!-- Card 2: Demon Slayer -->
+          <article class="card" role="listitem">
+            <img
+              src="anime1.jfif"
+              alt="Arte do anime Demon Slayer: rosto do personagem Tanjiro com chamas vermelhas e douradas cobrindo o lado esquerdo do rosto"
+              width="400"
+              height="180"
+              loading="lazy">
+            <h3>Demon Slayer</h3>
+            <p>Kimetsu no Yaiba encantou o mundo com sua animação de tirar o fôlego pelo estúdio Ufotable. A jornada de Tanjiro é sobre amor fraternal e determinação inabalável.</p>
+            <a
+              href="https://myanimelist.net/anime/38000/Kimetsu_no_Yaiba"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secundario"
+              aria-label="Saiba mais sobre Demon Slayer no MyAnimeList (abre em nova aba)">
+              Saiba Mais
+            </a>
+          </article>
+
+          <!-- Card 3: Jujutsu Kaisen -->
+          <article class="card" role="listitem">
+            <img
+              src="anime3.jfif"
+              alt="Arte do anime Jujutsu Kaisen: Yuji Itadori ao centro com as mãos juntas, cercado por personagens da série em ilustração dinâmica e colorida"
+              width="400"
+              height="180"
+              loading="lazy">
+            <h3>Jujutsu Kaisen</h3>
+            <p>Jujutsu Kaisen combina ação frenética com uma narrativa complexa sobre o bem e o mal. A jornada de Yuji Itadori é sobre amizade, sacrifício e a luta contra forças sobrenaturais.</p>
+            <a
+              href="https://myanimelist.net/anime/40748/Jujutsu_Kaisen"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secundario"
+              aria-label="Saiba mais sobre Jujutsu Kaisen no MyAnimeList (abre em nova aba)">
+              Saiba Mais
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         SEÇÃO: CONTATO
+         Acessibilidade: label explicitamente associado a cada input (for + id),
+         fieldset/legend agrupa o formulário,
+         mensagens de erro descritivas,
+         botão semântico com texto claro
+    ============================== -->
+    <section id="contato" aria-labelledby="titulo-contato">
+      <div class="secao">
+        <h2 id="titulo-contato" class="secao-titulo">Contato</h2>
+        <div class="divisor" role="presentation" aria-hidden="true"></div>
+        <p class="secao-subtitulo" id="contato-desc">Quer trocar ideia sobre animes? Manda mensagem!</p>
+
+        <!-- Formulário de contato -->
+        <form
+          id="formContato"
+          novalidate
+          aria-describedby="contato-desc">
+
+          <fieldset>
+            <legend class="sr-only">Formulário de contato</legend>
+
+            <!-- Campo Nome -->
+            <div class="campo-grupo">
+              <label for="nome">Nome Completo</label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                placeholder="Seu nome de invotura... ou o real 😄"
+                autocomplete="name"
+                required
+                aria-required="true"
+                aria-describedby="nome-erro">
+              <span id="nome-erro" class="campo-erro" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Campo E-mail -->
+            <div class="campo-grupo">
+              <label for="email">E-mail</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="seu@email.com"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-describedby="email-erro">
+              <span id="email-erro" class="campo-erro" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Campo Mensagem -->
+            <div class="campo-grupo">
+              <label for="mensagem">Mensagem</label>
+              <textarea
+                id="mensagem"
+                name="mensagem"
+                placeholder="Qual anime você está assistindo? Qual personagem é seu favorito?"
+                required
+                aria-required="true"
+                aria-describedby="mensagem-erro"></textarea>
+              <span id="mensagem-erro" class="campo-erro" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Botão Enviar — texto semântico e descritivo -->
+            <button type="submit" class="btn-primario" id="btnEnviar">
+              Enviar Mensagem ✦
+            </button>
+
+            <!-- Confirmação de envio (acessível via aria-live) -->
+            <p id="confirmacao" class="confirmacao" role="status" aria-live="polite" aria-atomic="true"></p>
+
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==============================
+       RODAPÉ
+  ============================== -->
+  <footer role="contentinfo">
+    <p>© 2026 AniGeek Universe — Feito com 💜 para fãs de anime</p>
+  </footer>
+
+  <!-- ==============================
+       JAVASCRIPT — Sem localStorage
+       Usa addEventListener e validação acessível
+  ============================== -->
+  <script>
+    /* ---------- Menu hamburguer (mobile) ---------- */
+    const toggle = document.getElementById('menuToggle');
+    const menu   = document.getElementById('menuPrincipal');
+
+    toggle.addEventListener('click', function () {
+      const aberto = menu.classList.toggle('aberto');
+      toggle.setAttribute('aria-expanded', aberto);
+      toggle.setAttribute('aria-label', aberto ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    });
+
+    /* Fecha o menu ao clicar em um link (mobile) */
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        menu.classList.remove('aberto');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menu de navegação');
+      });
+    });
+
+    /* ---------- Validação e envio do formulário ---------- */
+    document.getElementById('formContato').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const nome      = document.getElementById('nome');
+      const email     = document.getElementById('email');
+      const mensagem  = document.getElementById('mensagem');
+      let valido = true;
+
+      /* Limpa erros anteriores */
+      ['nome-erro', 'email-erro', 'mensagem-erro'].forEach(function (id) {
+        document.getElementById(id).textContent = '';
+      });
+      document.getElementById('confirmacao').textContent = '';
+
+      /* Validações */
+      if (nome.value.trim().length < 2) {
+        document.getElementById('nome-erro').textContent = 'Por favor, informe seu nome (mínimo 2 caracteres).';
+        nome.focus();
+        valido = false;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.value.trim())) {
+        document.getElementById('email-erro').textContent = 'Por favor, informe um e-mail válido.';
+        if (valido) email.focus();
+        valido = false;
+      }
+
+      if (mensagem.value.trim().length < 10) {
+        document.getElementById('mensagem-erro').textContent = 'Por favor, escreva uma mensagem com pelo menos 10 caracteres.';
+        if (valido) mensagem.focus();
+        valido = false;
+      }
+
+      if (valido) {
+        document.getElementById('confirmacao').textContent = 'Mensagem enviada com sucesso! 🌟 Entraremos em contato em breve.';
+        event.target.reset();
+        document.getElementById('btnEnviar').focus();
+      }
+    });
+  </script>
+
+</body>
+</html>

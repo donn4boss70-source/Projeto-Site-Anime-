@@ -1,0 +1,561 @@
+/* ================================================
+   style.css — AniGeek Universe
+   Identidade visual: Neon (azul e roxo)
+   Corrigido: responsividade mobile, acessibilidade,
+   espaçamento (whitespace), hierarquia visual,
+   proporção de imagens nos cards, menu hamburguer
+   ================================================ */
+
+
+/* -----------------------------------------------
+   1. VARIÁVEIS DE COR E FONTE
+   Definidas uma vez e reutilizadas em todo o CSS
+----------------------------------------------- */
+:root {
+  --cor-fundo:       #0a0a1a;
+  --cor-primaria:    #7b2fff;
+  --cor-secundaria:  #00c8ff;
+  --cor-texto:       #e0e0f0;
+  --cor-card:        #12122a;
+  --cor-borda:       #2a2a5a;
+  --fonte-principal: 'Segoe UI', Arial, sans-serif;
+
+  /* Escala de espaçamento (whitespace consistente) */
+  --espaco-xs:  8px;
+  --espaco-sm:  16px;
+  --espaco-md:  24px;
+  --espaco-lg:  40px;
+  --espaco-xl:  60px;
+  --espaco-2xl: 100px;
+}
+
+
+/* -----------------------------------------------
+   2. RESET BÁSICO
+----------------------------------------------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* -----------------------------------------------
+   3. ESTILOS GERAIS DO BODY
+----------------------------------------------- */
+body {
+  font-family: var(--fonte-principal);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+/* Foco visível para navegação por teclado (acessibilidade) */
+:focus-visible {
+  outline: 2px solid var(--cor-secundaria);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Classe utilitária: visível apenas para leitores de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Preferência de redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* -----------------------------------------------
+   4. HEADER E NAVEGAÇÃO
+----------------------------------------------- */
+header {
+  background-color: #0d0d20;
+  border-bottom: 1px solid var(--cor-borda);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--espaco-sm) var(--espaco-lg);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Logo */
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--cor-secundaria);
+  text-decoration: none;
+  text-shadow: 0 0 10px var(--cor-secundaria);
+  flex-shrink: 0;
+}
+
+/* Lista de links do menu */
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: var(--espaco-md);
+}
+
+.menu ul a {
+  color: var(--cor-texto);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: var(--espaco-xs) 4px;
+  transition: color 0.3s;
+}
+
+.menu ul a:hover,
+.menu ul a[aria-current="page"] {
+  color: var(--cor-secundaria);
+}
+
+/* Botão hamburguer — oculto no desktop */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: var(--espaco-xs);
+  position: absolute;
+  top: 14px;
+  right: var(--espaco-sm);
+  z-index: 200;
+}
+
+.hamburguer {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--cor-texto);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+
+/* -----------------------------------------------
+   5. SEÇÃO HERO (INÍCIO)
+   Hierarquia visual: H1 > P > Botão CTA
+----------------------------------------------- */
+#inicio {
+  text-align: center;
+  padding: var(--espaco-2xl) var(--espaco-sm);
+  background: linear-gradient(135deg, #0a0a1a 0%, #1a0a3a 100%);
+}
+
+/* 1. Título Principal — Capta atenção imediata */
+#inicio h1 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem); /* responsivo sem media query */
+  color: var(--cor-secundaria);
+  text-shadow: 0 0 20px var(--cor-secundaria);
+  margin-bottom: var(--espaco-sm);
+  line-height: 1.2;
+}
+
+/* 2. Subtítulo */
+#inicio p {
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  color: var(--cor-texto);
+  margin-bottom: var(--espaco-lg);
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 3. Botão CTA — A cor mais forte, direciona o próximo passo */
+.btn {
+  display: inline-block;
+  padding: 14px 36px;
+  background-color: var(--cor-primaria);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  /* Mínimo 44x44px para alvos de toque (acessibilidade mobile) */
+  min-height: 44px;
+}
+
+.btn:hover {
+  background-color: var(--cor-secundaria);
+  box-shadow: 0 0 14px var(--cor-secundaria);
+  color: #0a0a1a;
+}
+
+
+/* -----------------------------------------------
+   6. BOTÕES DE CARD E FORMULÁRIO
+----------------------------------------------- */
+
+/* Botão dos cards — agora usa <a> semântico */
+.btn-secundario {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: transparent;
+  color: var(--cor-secundaria);
+  border: 1px solid var(--cor-secundaria);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.3s, color 0.3s;
+  min-height: 44px;  /* alvo de toque acessível */
+  align-self: flex-start;
+}
+
+.btn-secundario:hover {
+  background-color: var(--cor-secundaria);
+  color: #0a0a1a;
+}
+
+/* Botão do formulário */
+.btn-primario {
+  padding: 14px 32px;
+  background-color: var(--cor-primaria);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  min-height: 44px;
+  align-self: flex-start;
+}
+
+.btn-primario:hover {
+  background-color: var(--cor-secundaria);
+  box-shadow: 0 0 14px var(--cor-secundaria);
+  color: #0a0a1a;
+}
+
+
+/* -----------------------------------------------
+   7. SEÇÕES GENÉRICAS (container interno)
+   Whitespace correto: margin e padding com respiro
+----------------------------------------------- */
+.secao {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--espaco-xl) var(--espaco-sm);
+}
+
+/* Título de cada seção (h2) */
+.secao-titulo {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: bold;
+  color: var(--cor-primaria);
+  text-shadow: 0 0 12px var(--cor-primaria);
+  margin-bottom: var(--espaco-xs);
+}
+
+/* Subtítulo de seção */
+.secao-subtitulo {
+  color: #aaa;
+  margin-bottom: var(--espaco-lg);
+  font-size: 1rem;
+}
+
+/* Divisor decorativo neon */
+.divisor {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(to right, var(--cor-primaria), var(--cor-secundaria));
+  margin-bottom: var(--espaco-md);
+  border-radius: 2px;
+}
+
+
+/* -----------------------------------------------
+   8. SEÇÃO SOBRE (layout em duas colunas)
+----------------------------------------------- */
+#sobre {
+  background-color: #0d0d22;
+}
+
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-lg);
+  align-items: center;
+}
+
+.sobre-grid h3 {
+  color: var(--cor-secundaria);
+  margin: var(--espaco-md) 0 var(--espaco-xs);
+  font-size: 1.1rem;
+}
+
+.sobre-grid p {
+  margin-bottom: var(--espaco-xs);
+}
+
+/* Figura sem borda padrão */
+.sobre-imagem-container {
+  margin: 0;
+}
+
+.sobre-imagem-container img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 2px solid var(--cor-borda);
+  display: block;
+}
+
+
+/* -----------------------------------------------
+   9. SEÇÃO CARDS
+   Proporção de imagem rigorosa (object-fit: cover)
+   Consistência visual base da confiança do usuário
+----------------------------------------------- */
+#cards {
+  background-color: var(--cor-fundo);
+}
+
+/* Grade de 3 colunas iguais */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco-md);
+}
+
+/* Estilo de cada card */
+.card {
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: var(--espaco-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 16px rgba(123, 47, 255, 0.4);
+}
+
+/* Imagens com mesma altura e proporção rigorosa */
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;       /* corta sem distorcer */
+  object-position: center;
+  border-radius: 6px;
+  display: block;
+}
+
+.card h3 {
+  color: var(--cor-secundaria);
+  font-size: 1.1rem;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #bbb;
+  flex-grow: 1; /* empurra o botão para o fundo */
+  line-height: 1.55;
+}
+
+
+/* -----------------------------------------------
+   10. SEÇÃO CONTATO (FORMULÁRIO)
+   Labels semânticos explicitamente associados
+   Mensagens de erro acessíveis
+----------------------------------------------- */
+#contato {
+  background-color: #0d0d22;
+}
+
+#contato fieldset {
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  max-width: 560px;
+}
+
+/* Grupo: label + input + mensagem de erro */
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#contato label {
+  font-size: 0.9rem;
+  color: var(--cor-texto);
+  font-weight: bold;
+}
+
+#contato input,
+#contato textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background-color: #1a1a35;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+  font-family: var(--fonte-principal);
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+#contato input:focus,
+#contato textarea:focus {
+  border-color: var(--cor-primaria);
+}
+
+#contato textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Mensagem de erro — visível apenas quando preenchida via JS */
+.campo-erro {
+  font-size: 0.82rem;
+  color: #ff6b6b;
+  min-height: 1.2em; /* evita salto de layout */
+}
+
+/* Confirmação de envio */
+.confirmacao {
+  font-size: 0.95rem;
+  color: #4cff9a;
+  min-height: 1.4em;
+  font-weight: bold;
+}
+
+
+/* -----------------------------------------------
+   11. RODAPÉ
+----------------------------------------------- */
+footer {
+  text-align: center;
+  padding: var(--espaco-md);
+  background-color: #0d0d20;
+  border-top: 1px solid var(--cor-borda);
+  color: #666;
+  font-size: 0.85rem;
+}
+
+
+/* -----------------------------------------------
+   12. RESPONSIVIDADE — telas médias (tablets)
+----------------------------------------------- */
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* -----------------------------------------------
+   13. RESPONSIVIDADE — telas pequenas (mobile)
+   Breakpoint: 768px
+----------------------------------------------- */
+@media (max-width: 768px) {
+
+  /* Menu hamburguer visível no mobile */
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* Header vira container relativo para posicionar o toggle */
+  header {
+    position: sticky;
+    top: 0;
+  }
+
+  /* Nav vira menu vertical oculto por padrão */
+  .menu {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--espaco-sm);
+    gap: 0;
+  }
+
+  .menu ul {
+    display: none;           /* oculto por padrão */
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    padding-top: var(--espaco-xs);
+    border-top: 1px solid var(--cor-borda);
+    margin-top: var(--espaco-xs);
+  }
+
+  /* Quando JS adiciona a classe .aberto, o menu aparece */
+  .menu.aberto ul {
+    display: flex;
+  }
+
+  .menu ul a {
+    padding: 12px var(--espaco-xs);
+    display: block;
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  /* Hero mais compacto */
+  #inicio {
+    padding: 60px var(--espaco-sm);
+  }
+
+  /* Sobre: coluna única */
+  .sobre-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Imagem da seção sobre por baixo do texto */
+  .sobre-imagem-container {
+    order: 2;
+  }
+
+  /* Cards em coluna única */
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Formulário ocupa toda a largura */
+  #contato fieldset {
+    max-width: 100%;
+  }
+
+  /* Botão de envio ocupa toda a largura no mobile */
+  .btn-primario {
+    width: 100%;
+    text-align: center;
+  }
+
+}
